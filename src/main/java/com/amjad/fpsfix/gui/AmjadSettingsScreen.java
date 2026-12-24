@@ -2,7 +2,10 @@ package com.amjad.fpsfix.gui;
 
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.option.GameOptions;
+import net.minecraft.client.options.GameOptions;
+import net.minecraft.client.options.ParticlesMode;
+import net.minecraft.client.options.GraphicsMode;
+import net.minecraft.client.options.CloudRenderMode;
 import net.minecraft.text.LiteralText;
 import net.minecraft.client.util.math.MatrixStack;
 
@@ -35,24 +38,24 @@ public class AmjadSettingsScreen extends Screen {
         this.addButton(new ButtonWidget(center - 100, y + 52, 200, 20,
                 new LiteralText("Particles: " + particleName()),
                 button -> {
-                    client.options.particles = client.options.particles == GameOptions.ParticleStatus.MINIMAL
-                            ? GameOptions.ParticleStatus.ALL : GameOptions.ParticleStatus.MINIMAL;
+                    client.options.particles = client.options.particles == ParticlesMode.MINIMAL
+                            ? ParticlesMode.ALL : ParticlesMode.MINIMAL;
                     save();
                     button.setMessage(new LiteralText("Particles: " + particleName()));
                 }));
         this.addButton(new ButtonWidget(center - 100, y + 78, 200, 20,
                 new LiteralText("Graphics: " + graphicsName()),
                 button -> {
-                    client.options.graphicsMode = client.options.graphicsMode == GameOptions.GraphicsMode.FAST
-                            ? GameOptions.GraphicsMode.FANCY : GameOptions.GraphicsMode.FAST;
+                    client.options.graphicsMode = client.options.graphicsMode == GraphicsMode.FAST
+                            ? GraphicsMode.FANCY : GraphicsMode.FAST;
                     save();
                     button.setMessage(new LiteralText("Graphics: " + graphicsName()));
                 }));
         this.addButton(new ButtonWidget(center - 100, y + 104, 200, 20,
                 new LiteralText("Clouds: " + cloudName()),
                 button -> {
-                    client.options.clouds = client.options.clouds == GameOptions.CloudStatus.OFF
-                            ? GameOptions.CloudStatus.FANCY : GameOptions.CloudStatus.OFF;
+                    client.options.cloudRenderMode = client.options.cloudRenderMode == CloudRenderMode.OFF
+                            ? CloudRenderMode.FANCY : CloudRenderMode.OFF;
                     save();
                     button.setMessage(new LiteralText("Clouds: " + cloudName()));
                 }));
@@ -80,9 +83,9 @@ public class AmjadSettingsScreen extends Screen {
 
     private void applyPerformanceMode() {
         client.options.viewDistance = 4;
-        client.options.particles = GameOptions.ParticleStatus.MINIMAL;
-        client.options.graphicsMode = GameOptions.GraphicsMode.FAST;
-        client.options.clouds = GameOptions.CloudStatus.OFF;
+        client.options.particles = ParticlesMode.MINIMAL;
+        client.options.graphicsMode = GraphicsMode.FAST;
+        client.options.cloudRenderMode = CloudRenderMode.OFF;
         client.options.mipmapLevels = 0;
         client.options.entityShadows = false;
         save();
@@ -93,15 +96,15 @@ public class AmjadSettingsScreen extends Screen {
     }
 
     private String particleName() {
-        return client.options.particles == GameOptions.ParticleStatus.MINIMAL ? "MINIMAL" : "ALL";
+        return client.options.particles == ParticlesMode.MINIMAL ? "MINIMAL" : "ALL";
     }
 
     private String graphicsName() {
-        return client.options.graphicsMode == GameOptions.GraphicsMode.FAST ? "FAST" : "FANCY";
+        return client.options.graphicsMode == GraphicsMode.FAST ? "FAST" : "FANCY";
     }
 
     private String cloudName() {
-        return client.options.clouds == GameOptions.CloudStatus.OFF ? "OFF" : "ON";
+        return client.options.cloudRenderMode == CloudRenderMode.OFF ? "OFF" : "ON";
     }
 
     private String onOff(boolean value) {
