@@ -2,10 +2,10 @@ package com.amjad.fpsfix.gui;
 
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.options.GameOptions;
-import net.minecraft.client.options.ParticlesMode;
-import net.minecraft.client.options.GraphicsMode;
-import net.minecraft.client.options.CloudRenderMode;
+import net.minecraft.client.option.GameOptions;
+import net.minecraft.client.option.ParticlesMode;
+import net.minecraft.client.option.GraphicsMode;
+import net.minecraft.client.option.CloudRenderMode;
 import net.minecraft.text.LiteralText;
 import net.minecraft.client.util.math.MatrixStack;
 
