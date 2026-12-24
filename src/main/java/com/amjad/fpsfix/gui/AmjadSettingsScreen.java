@@ -1,11 +1,10 @@
 package com.amjad.fpsfix.gui;
 
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.options.GameOptions;
-import net.minecraft.client.options.CloudRenderMode;
+import net.minecraft.client.option.GameOptions;
 import net.minecraft.text.LiteralText;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class AmjadSettingsScreen extends Screen {
     private final Screen parent;
@@ -18,7 +17,7 @@ public class AmjadSettingsScreen extends Screen {
     @Override
     protected void init() {
         int center = this.width / 2;
-        int y = this.height / 4;
+        int y = Math.max(58, this.height / 4);
         this.addButton(new ButtonWidget(center - 100, y, 200, 20,
                 new LiteralText("ONE-CLICK PERFORMANCE MODE"),
                 button -> {
@@ -52,8 +51,8 @@ public class AmjadSettingsScreen extends Screen {
         this.addButton(new ButtonWidget(center - 100, y + 104, 200, 20,
                 new LiteralText("Clouds: " + cloudName()),
                 button -> {
-                    client.options.clouds = client.options.clouds == CloudRenderMode.OFF
-                            ? CloudRenderMode.FANCY : CloudRenderMode.OFF;
+                    client.options.clouds = client.options.clouds == GameOptions.CloudStatus.OFF
+                            ? GameOptions.CloudStatus.FANCY : GameOptions.CloudStatus.OFF;
                     save();
                     button.setMessage(new LiteralText("Clouds: " + cloudName()));
                 }));
@@ -83,7 +82,7 @@ public class AmjadSettingsScreen extends Screen {
         client.options.viewDistance = 4;
         client.options.particles = GameOptions.ParticleStatus.MINIMAL;
         client.options.graphicsMode = GameOptions.GraphicsMode.FAST;
-        client.options.clouds = CloudRenderMode.OFF;
+        client.options.clouds = GameOptions.CloudStatus.OFF;
         client.options.mipmapLevels = 0;
         client.options.entityShadows = false;
         save();
@@ -102,7 +101,7 @@ public class AmjadSettingsScreen extends Screen {
     }
 
     private String cloudName() {
-        return client.options.clouds == CloudRenderMode.OFF ? "OFF" : "ON";
+        return client.options.clouds == GameOptions.CloudStatus.OFF ? "OFF" : "ON";
     }
 
     private String onOff(boolean value) {
@@ -110,7 +109,7 @@ public class AmjadSettingsScreen extends Screen {
     }
 
     @Override
-    public void render(net.minecraft.client.util.math.MatrixStack matrices, int mouseX, int mouseY, float delta) {
+    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
         this.renderBackground(matrices);
         drawCenteredText(matrices, this.textRenderer, this.title, this.width / 2, 24, 0xC080FF);
         drawCenteredText(matrices, this.textRenderer,
