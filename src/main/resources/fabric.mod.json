@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "amjad_fps_fix",
+  "version": "${version}",
+  "name": "AMJAD FPS FIX",
+  "description": "A practical performance settings menu for Minecraft 1.16.5.",
+  "authors": ["AMJAD"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.amjad.fpsfix.AmjadFpsFix"]
+  },
+  "mixins": [
+    "amjad_fps_fix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.16.5",
+    "java": ">=8",
+    "fabric": "*"
+  }
+}
